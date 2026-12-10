@@ -1,0 +1,60 @@
+{
+  "name": "ts-resolve-paths",
+  "version": "0.1.0",
+  "description": "Rewrite tsconfig path aliases in tsc output to relative paths. TypeScript 7.1+ (Go) drop-in for resolve-tspaths.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "ts-resolve-paths": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "typescript",
+    "tsconfig",
+    "paths",
+    "alias",
+    "tsc",
+    "resolve-tspaths",
+    "typescript-7",
+    "tsgo"
+  ],
+  "packageManager": "pnpm@10.28.0",
+  "dependencies": {
+    "@commander-js/extra-typings": "^15.1.0",
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.2",
+    "typescript": "7.1.1-rc",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "smoke": "node dist/cli.js --help",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "format": "prettier --write .",
+    "prepublishOnly": "pnpm build && pnpm test"
+  },
+  "peerDependencies": {
+    "typescript": ">=7.1.0-rc"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
