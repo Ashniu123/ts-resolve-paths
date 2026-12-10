@@ -1,0 +1,10 @@
+import { a } from "@/x";
+import { b } from "@/dir";
+import data from "@/data.json" with { type: "json" };
+import { c } from "./relative";
+import { d } from "./local-dir";
+import { e } from "./already.js";
+import "@/side-effect";
+export * from "@/x";
+export { b } from "@/dir";
+console.log([a, b, data.value, c, d, e, (await import("@/dynamic")).value].join("|"));

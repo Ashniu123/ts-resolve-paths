@@ -34,7 +34,7 @@ import data from "./data.json" with { type: "json" };
 export { y } from "./lib/y.js";
 ```
 
-Each relative or aliased specifier is resolved by TypeScript's own module resolver, then mapped to its emitted file. This covers `import`/`export`, `import()`, `require()`, `require.resolve()`, `import x = require()`, and `import("x")` types in `.d.ts`. Package imports such as `@scope/pkg` are never touched. Running the tool twice is a no-op.
+Each relative or aliased specifier is resolved by TypeScript's own module resolver, then mapped to its emitted file. This covers `import`/`export`, `import()`, `require()`, `require.resolve()`, `import x = require()`, and `import("x")` types in `.d.ts`. Package imports such as `@scope/pkg` are never touched. `declarationDir` is handled alongside `outDir`. Running the tool twice is a no-op.
 
 ## CLI
 
@@ -65,6 +65,9 @@ const { changes, unresolved } = await resolveTsPaths({ project: "tsconfig.build.
 - An alias without `*` matches exactly: `@config` no longer matches `@configuration/x`.
 - Unresolved specifiers print a warning (and fail with `--strict`) instead of passing silently.
 - `--src` defaults to TypeScript 7's `rootDir` default, the tsconfig directory, rather than `src`.
+- `.d.ts` files get explicit extensions too (`./x.js`), so they also work for `nodenext` consumers. On ESM projects the `.js` output is otherwise identical (checked by `test/parity/run.sh`).
+- Imports of hand-written `.d.ts` files point at the mirrored path in the output, never back into `src/`. Copy those files alongside if consumers need them.
+- `declarationDir` and `jsx: "preserve"` output (`.jsx`) are processed.
 - CommonJS output also gets explicit extensions (`require("./x.js")`), which Node treats identically.
 
 ## License

@@ -22,7 +22,7 @@ A project emits with `tsc`, then runs `ts-resolve-paths`. Afterwards, every modu
 | `-p, --project <path>` | `tsconfig.json`, searched upward from cwd                             |
 | `-s, --src <path>`     | `compilerOptions.rootDir`, else the tsconfig directory (TS 7 default) |
 | `-o, --out <path>`     | `compilerOptions.outDir`, otherwise an error                          |
-| `--ext <ext...>`       | `js mjs cjs d.ts d.mts d.cts`                                         |
+| `--ext <ext...>`       | `js jsx mjs cjs d.ts d.mts d.cts`                                     |
 | `--verbose`            | list every rewrite                                                    |
 | `--noEmit`             | report without writing                                                |
 | `--strict`             | exit 1 on unresolved specifiers (new)                                 |
@@ -55,6 +55,7 @@ Considered and rejected:
 
 ## Differences from resolve-tspaths (intentional)
 
+- `.d.ts` output gets explicit extensions; hand-written `.d.ts` targets map to the mirrored output path, never into `src/`; `declarationDir` is a second output root.
 - CJS output also gets explicit extensions. Node treats them the same at runtime.
 - `.d.ts` targets map to `.js` specifiers (upstream emitted `x.d.js`).
 - Non-wildcard aliases match exactly (upstream treated `@config` as a prefix of `@configuration/x`).

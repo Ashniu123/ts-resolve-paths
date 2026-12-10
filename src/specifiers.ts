@@ -1,11 +1,11 @@
+import { SyntaxKind, type Node, type SourceFile } from "typescript/ast";
 import {
   isCallExpression,
   isExternalModuleReference,
   isIdentifier,
   isPropertyAccessExpression,
 } from "typescript/ast/is";
-import type { Node, SourceFile } from "typescript/ast";
-import { type API, ModuleKind, type ResolutionMode } from "typescript/sync";
+import type { API } from "typescript/sync";
 
 export interface Specifier {
   /** Unquoted module specifier. */
@@ -13,7 +13,8 @@ export interface Specifier {
   /** Range of the specifier inside its quotes. */
   start: number;
   end: number;
-  mode: ResolutionMode;
+  /** `require`-style, `import()` call, or a static import/export/type that follows the file's module format. */
+  kind: "require" | "dynamic" | "static";
 }
 
 /**
@@ -25,14 +26,14 @@ export function findSpecifiers(api: API, fileName: string, text: string): Specif
   try {
     const file = lease.sourceFile;
     const nodes = [...file.imports];
-    if (text.includes("require.resolve")) collectRequireResolve(file, nodes);
+    if (text.includes("require")) collectRequireResolve(file, nodes);
     const seen = new Set<number>();
     return nodes
       .map((node): Specifier => ({
         text: (node as Node & { text: string }).text,
         start: node.getStart(file) + 1,
         end: node.end - 1,
-        mode: isRequire(node.parent) ? ModuleKind.CommonJS : ModuleKind.ESNext,
+        kind: kindOf(node.parent),
       }))
       .filter((s) => !seen.has(s.start) && seen.add(s.start));
   } finally {
@@ -40,13 +41,12 @@ export function findSpecifiers(api: API, fileName: string, text: string): Specif
   }
 }
 
-function isRequire(node: Node | undefined): boolean {
-  if (!node) return false;
-  if (isExternalModuleReference(node)) return true;
-  if (!isCallExpression(node)) return false;
-  const callee = node.expression;
-  if (isIdentifier(callee)) return callee.text === "require";
-  return isRequireResolve(callee);
+function kindOf(parent: Node | undefined): Specifier["kind"] {
+  if (parent && isExternalModuleReference(parent)) return "require";
+  if (!parent || !isCallExpression(parent)) return "static";
+  const callee = parent.expression;
+  if (callee.kind === SyntaxKind.ImportKeyword) return "dynamic";
+  return (isIdentifier(callee) && callee.text === "require") || isRequireResolve(callee) ? "require" : "static";
 }
 
 function isRequireResolve(callee: Node): boolean {
@@ -61,9 +61,9 @@ function isRequireResolve(callee: Node): boolean {
 
 function collectRequireResolve(file: SourceFile, out: Node[]): void {
   const visit = (node: Node): undefined => {
-    if (isCallExpression(node) && isRequireResolve(node.expression) && node.arguments.length === 1) {
+    if (isCallExpression(node) && isRequireResolve(node.expression) && node.arguments.length > 0) {
       const [arg] = node.arguments;
-      if ("text" in arg) out.push(arg);
+      if (arg.kind === SyntaxKind.StringLiteral || arg.kind === SyntaxKind.NoSubstitutionTemplateLiteral) out.push(arg);
     }
     node.forEachChild(visit);
   };
