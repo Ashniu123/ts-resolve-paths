@@ -60,7 +60,7 @@ const { changes, unresolved } = await resolveTsPaths({ project: "tsconfig.build.
 
 ## Differences from resolve-tspaths
 
-- Imports are found with TypeScript's parser instead of regexes, so multiline `import type { ... }`, CRLF files, and `import("x")` types are handled.
+- Imports are found with TypeScript's parser instead of regexes, so multiline `import type { ... }`, CRLF files, and `import("x")` types are handled, and text inside comments and strings is left alone (resolve-tspaths rewrote `// ... from '@lib/x'` in comments). Regex-based dist checkers may flag those untouched comments; `--strict` makes such checkers unnecessary.
 - `.d.ts` targets become `./x.js`, not `./x.d.js`.
 - An alias without `*` matches exactly: `@config` no longer matches `@configuration/x`.
 - Unresolved specifiers print a warning (and fail with `--strict`) instead of passing silently.
