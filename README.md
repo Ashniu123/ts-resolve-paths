@@ -16,7 +16,7 @@ It is built for TypeScript 7 (the Go compiler) and uses TypeScript's own config 
 npm i -D ts-resolve-paths typescript@^7.1
 ```
 
-Requires Node 22+. `typescript` is a peer dependency (`>=7.1`, including the 7.1 RC).
+Requires Node 22+. `typescript` is a peer dependency (`>=7.1`, including the 7.1 RC). With TypeScript 6 or earlier installed, the tool exits with an error; use [`resolve-tspaths`](https://github.com/benyap/resolve-tspaths) there.
 
 ## Example
 

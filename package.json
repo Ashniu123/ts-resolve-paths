@@ -1,6 +1,6 @@
 {
   "name": "ts-resolve-paths",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Rewrite tsconfig path aliases in tsc output to runnable relative imports. Built on the TypeScript 7 API.",
   "license": "MIT",
   "repository": {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Clear error when the installed `typescript` is older than 7.1 or missing, instead of `Cannot find module 'typescript/sync'`.
+
 ## 0.1.1
 
 - Rewritten README and package description. No code changes.
