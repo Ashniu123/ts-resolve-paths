@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "description": "Rewrite tsconfig path aliases in tsc output to relative paths. TypeScript 7.1+ (Go) drop-in for resolve-tspaths.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ashniu123/ts-resolve-paths.git"
+  },
+  "homepage": "https://github.com/Ashniu123/ts-resolve-paths#readme",
+  "bugs": "https://github.com/Ashniu123/ts-resolve-paths/issues",
   "type": "module",
   "exports": {
     ".": {
