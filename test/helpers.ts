@@ -39,7 +39,7 @@ export async function project(name: string, options: { cwd?: string; config?: st
   await cp(join(repo, "test/fixtures", name), root, { recursive: true });
   const cwd = join(root, options.cwd ?? ".");
   const config = options.config ?? "tsconfig.json";
-  const compiled = await command(join(repo, "node_modules/.bin/tsc"), ["-p", config], cwd);
+  const compiled = await command(process.execPath, [join(repo, "node_modules/typescript/bin/tsc"), "-p", config], cwd);
   if (compiled.code !== 0) throw new Error(`Fixture ${name} did not compile:\n${compiled.stdout}${compiled.stderr}`);
   return {
     root,
